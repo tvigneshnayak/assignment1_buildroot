@@ -18,5 +18,17 @@ void test_validate_my_username()
      * TODO: Replace the line below with your code here as described above to verify your /conf/username.txt 
      * config file and my_username() functions are setup properly
      */
-    TEST_ASSERT_TRUE_MESSAGE(false,"AESD students, please fix me!");
+    const char *expected_username = my_username();
+    char *conf_username = malloc_username_from_conf_file();
+
+    TEST_ASSERT_NOT_NULL_MESSAGE(conf_username,
+        "Username from conf file should not be NULL");
+
+    TEST_ASSERT_EQUAL_STRING_MESSAGE(
+        expected_username,
+        conf_username,
+        "Username in conf file does not match my_username()"
+    );
+
+    free(conf_username);
 }
